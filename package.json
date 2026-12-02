@@ -23,7 +23,8 @@
     "watch": "ng build ngx-tus-uploader --watch --configuration development",
     "test": "ng test",
     "build:demo": "ng build demo",
-    "test:ci": "ng test --watch=false --browsers=ChromeHeadless"
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
+    "build:pages": "ng build demo --configuration production --base-href /ngx-tus-uploader/"
   },
   "private": true,
   "dependencies": {

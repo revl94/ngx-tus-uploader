@@ -152,3 +152,35 @@ Import `NgxTusUploaderModule`, then pass your connection settings to the compone
 ```
 
 `endpoint` is a required HTTP(S) upload URL. `token` is optional and accepts either a raw token or a `Bearer …` value. The component supports a file picker, drag and drop, progress, cancellation, and retry. A unique `guid` is generated for each upload; use the service directly if your server needs custom metadata. Connection fields in the demo stay locked while uploading.
+
+## GitHub Pages demo
+
+The demo can be published at <https://revl94.github.io/ngx-tus-uploader/>.
+GitHub Pages hosts the Angular frontend; provide your own TUS upload server.
+
+### One-time setup
+
+1. Open the repository's **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Commit and push `.github/workflows/deploy-pages.yml`, `package.json`, this README,
+   and the demo's updated home link to `master`.
+4. Open **Actions → Deploy demo to GitHub Pages** and wait for the deployment.
+   You can also use **Run workflow** on `master` to deploy manually.
+
+Each push to `master` installs dependencies, runs the tests, builds the library
+and demo, and publishes only `dist/demo/browser`. Deployment uses GitHub's
+built-in token; no personal access token is needed.
+
+To verify the Pages build locally:
+
+```sh
+npm run build:pages
+```
+
+This sets `<base href="/ngx-tus-uploader/">`. If the repository is renamed or a
+custom domain is configured, update `build:pages` to match the new base path.
+`npm start` continues to serve the local demo at the root path.
+
+The TUS server must support HTTPS and allow CORS from `https://revl94.github.io`,
+including the TUS methods and headers listed in the library README. Enter its
+URL and token in the demo at runtime; neither is embedded in the deployed build.
