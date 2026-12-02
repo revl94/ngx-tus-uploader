@@ -34,7 +34,7 @@ Install the library in your Angular project:
 npm install ngx-tus-uploader tus-js-client
 ```
 
-Ensure you have Angular 14+ in your project, as it is required.
+Requires Angular ^22.2.5. This workspace uses Angular and Angular CLI 22.2.5, TypeScript 6.0, and Node.js ^22.22.3, ^24.15.0, or >=26.0.0.
 
 ---
 
@@ -92,7 +92,7 @@ cd ngx-tus-uploader
 Install dependencies:
 
 ```sh
-npm install
+npm ci
 ```
 
 Run the demo app:
@@ -128,3 +128,27 @@ projects/
 ## License
 
 This project is licensed under the MIT License.
+
+## Development checks
+
+```sh
+npm run build
+npm run build:demo
+npm run test:ci
+```
+
+The test command runs both projects in Chrome Headless and requires Google Chrome. The demo retains Zone.js change detection. Enter the TUS endpoint URL and optional Bearer token in the demo connection panel. The token is kept in memory only.
+
+## Upload component
+
+Import `NgxTusUploaderModule`, then pass your connection settings to the component:
+
+```html
+<ngx-tus-uploader
+  [endpoint]="serverUrl"
+  [token]="accessToken"
+  (uploadingChange)="uploading = $event">
+</ngx-tus-uploader>
+```
+
+`endpoint` is a required HTTP(S) upload URL. `token` is optional and accepts either a raw token or a `Bearer …` value. The component supports a file picker, drag and drop, progress, cancellation, and retry. A unique `guid` is generated for each upload; use the service directly if your server needs custom metadata. Connection fields in the demo stay locked while uploading.

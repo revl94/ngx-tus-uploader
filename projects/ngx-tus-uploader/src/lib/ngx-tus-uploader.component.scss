@@ -1,28 +1,253 @@
-.upload-container {
-  padding: 1rem;
+:host {
+  display: block;
+  font-family: inherit;
+  color: #26334b;
 }
-
-.progress-container {
-  margin-top: 1rem;
-  background: #f0f0f0;
-  border-radius: 4px;
+* {
+  box-sizing: border-box;
 }
-
-.progress-bar {
-  height: 20px;
-  background: #4caf50;
-  border-radius: 4px;
+.dropzone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
   text-align: center;
-  color: white;
-  transition: width 0.3s ease;
+  border: 1.5px dashed #c8c6e6;
+  border-radius: 12px;
+  background: #fafaff;
+  padding: 31px 16px 29px;
+  transition: background 0.2s, border-color 0.2s;
 }
-
+.dropzone:hover,
+.dropzone.dragging {
+  background: #f0edff;
+  border-color: #6a57da;
+}
+.dropzone:focus-within {
+  outline: 3px solid #bbb0fa;
+  outline-offset: 3px;
+}
+.dropzone.locked {
+  opacity: 0.6;
+}
+.file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.file-input:disabled {
+  cursor: not-allowed;
+}
+.upload-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: #ebe8fc;
+  color: #6350cd;
+  margin-bottom: 18px;
+}
+.upload-icon svg {
+  width: 30px;
+  height: 30px;
+}
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  margin: 0 0 9px;
+}
+.dropzone p {
+  font-size: 14px;
+  color: #748096;
+  margin: 0 0 16px;
+}
+.choose-label {
+  color: #5845c5;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.drop-hint {
+  color: #7c879a;
+  font-size: 12px;
+}
+.file-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid #e1e5ef;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 20px;
+}
+.file-icon {
+  width: 40px;
+  height: 44px;
+  background: #f0f2f9;
+  color: #64728e;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.file-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.file-details {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.file-details strong {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-details span {
+  font-size: 12px;
+  color: #778399;
+}
+.remove-button {
+  background: transparent;
+  border: 0;
+  color: #778399;
+  font-size: 25px;
+  width: 30px;
+  height: 32px;
+  cursor: pointer;
+}
+.remove-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.progress-container {
+  margin-top: 24px;
+}
+.progress-caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.progress-caption strong {
+  color: #6551cc;
+}
+.progress-track {
+  height: 7px;
+  border-radius: 8px;
+  background: #eeedf7;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: #6854d9;
+  border-radius: 8px;
+  transition: width 0.25s;
+}
+.progress-detail {
+  display: block;
+  font-size: 12px;
+  color: #7b8597;
+  margin-top: 8px;
+}
+.notice {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
 .error {
-  color: #d32f2f;
-  margin-top: 1rem;
+  background: #fff1f2;
+  color: #ac2442;
 }
-
 .success {
-  color: #388e3c;
-  margin-top: 1rem;
+  background: #edf9f3;
+  color: #227048;
+}
+.info {
+  background: #eff4fc;
+  color: #42618b;
+}
+.connection-hint {
+  font-size: 13px;
+  color: #8b601b;
+  background: #fff9ec;
+  border-radius: 8px;
+  padding: 11px 13px;
+  margin: 20px 0 0;
+  line-height: 1.5;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+.actions button {
+  border-radius: 9px;
+  min-height: 46px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+.upload-button {
+  flex: 1;
+  background: #5743cf;
+  color: white;
+  border: 1px solid #5743cf;
+  box-shadow: 0 3px 5px #5743cf15;
+}
+.upload-button:hover:enabled {
+  background: #4632bd;
+}
+.upload-button:disabled {
+  background: #e9e7f4;
+  border-color: #e9e7f4;
+  color: #9790b5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.cancel-button {
+  background: white;
+  border: 1px solid #d9deea;
+  color: #516078;
+}
+.upload-note {
+  font-size: 12px;
+  color: #7b869a;
+  text-align: center;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}
+button:focus-visible {
+  outline: 3px solid #b5a9f4;
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .dropzone {
+    padding: 28px 12px;
+  }
+  h3 {
+    font-size: 17px;
+  }
+  .actions {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

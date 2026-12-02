@@ -1,0 +1,250 @@
+:host {
+  display: block;
+  color: #17233b;
+}
+.app-shell {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 40px;
+}
+.topbar {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e0e5ee;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+.brand-light {
+  font-weight: 450;
+}
+.brand-mark {
+  background: #4338ca;
+  color: white;
+  border-radius: 11px;
+  font-size: 26px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-right: 5px;
+}
+.version {
+  font-size: 12px;
+  color: #53627a;
+  border: 1px solid #dbe1eb;
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+.intro {
+  padding: 62px 0 34px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #5345c7;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -1.6px;
+  line-height: 1.15;
+  margin: 15px 0;
+}
+p {
+  margin: 0;
+  line-height: 1.6;
+}
+.intro p {
+  color: #65718a;
+  font-size: 16px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.panel {
+  background: white;
+  border: 1px solid #dfe5ee;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 7px 24px #1d305006;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 30px;
+}
+.section-icon {
+  background: #f1efff;
+  color: #5145cd;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+.section-heading h2 {
+  font-size: 18px;
+  letter-spacing: -0.3px;
+  margin: 0 0 4px;
+}
+.section-heading p {
+  font-size: 14px;
+  color: #6a768c;
+}
+.protocol {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #66748a;
+  background: #f3f5f9;
+  padding: 5px 9px;
+  border-radius: 5px;
+}
+.field {
+  margin-bottom: 25px;
+}
+.field label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.field label span {
+  color: #675ad7;
+}
+.field .optional {
+  margin-left: auto;
+  font-size: 12px;
+  color: #788297;
+  font-weight: 400;
+}
+.field input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d5dce7;
+  border-radius: 9px;
+  padding: 13px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: #26334b;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+.field input::placeholder {
+  color: #8590a3;
+}
+.field input:focus-visible {
+  outline: 3px solid #e4e0ff;
+  border-color: #7060d6;
+}
+.field input:disabled {
+  background: #f3f5f8;
+  color: #64748b;
+}
+.field p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #727e92;
+  margin-top: 9px;
+}
+.token-field {
+  display: flex;
+  position: relative;
+}
+.token-field input {
+  padding-right: 76px;
+}
+.token-field button {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  bottom: 7px;
+  border: 0;
+  border-radius: 5px;
+  background: #f4f3fd;
+  color: #5144b7;
+  font-size: 12px;
+  padding: 0 9px;
+  cursor: pointer;
+}
+.privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 23px;
+  border-top: 1px solid #edf0f5;
+  color: #69768b;
+}
+.privacy-note svg {
+  width: 19px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.privacy-note p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  color: #788498;
+  padding: 25px 2px 40px;
+}
+@media (max-width: 800px) {
+  .app-shell {
+    padding: 0 20px;
+  }
+  .topbar {
+    height: 78px;
+  }
+  .intro {
+    padding: 38px 0 28px;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 24px;
+  }
+  .connection .section-heading {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 420px) {
+  .app-shell {
+    padding: 0 14px;
+  }
+  .version {
+    font-size: 11px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+}

@@ -22,7 +22,7 @@ Supports progress tracking, authentication headers, retry policies, and addition
 npm install ngx-tus-uploader tus-js-client
 ```
 
-> Requires Angular 13+ (service is `providedIn: 'root'`).
+> Requires Angular ^22.2.5 (service is `providedIn: 'root'`).
 
 ---
 
@@ -157,3 +157,17 @@ Your TUS server must:
 ## License
 
 MIT
+
+## Upload component
+
+Import `NgxTusUploaderModule`, then pass your connection settings to the component:
+
+```html
+<ngx-tus-uploader
+  [endpoint]="serverUrl"
+  [token]="accessToken"
+  (uploadingChange)="uploading = $event">
+</ngx-tus-uploader>
+```
+
+`endpoint` is a required HTTP(S) upload URL. `token` is optional and accepts either a raw token or a `Bearer …` value. The component supports a file picker, drag and drop, progress, cancellation, and retry. A unique `guid` is generated for each upload; use the service directly if your server needs custom metadata. Connection fields in the demo stay locked while uploading.

@@ -1,1 +1,19 @@
-<ngx-tus-uploader></ngx-tus-uploader>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="TUS Uploader, inicio"><span class="brand-mark">t.</span> TUS <span class="brand-light">Uploader</span></a>
+    <span class="version">Angular 22.2.5</span>
+  </header>
+  <main>
+    <div class="intro"><span class="eyebrow">TU SERVIDOR. TUS ARCHIVOS.</span><h1>Carga sin complicaciones.</h1><p>Conecta tu servidor TUS y envía archivos con control de principio a fin.</p></div>
+    <div class="workspace">
+      <section class="connection panel" aria-labelledby="connection-title">
+        <div class="section-heading"><span class="section-icon" aria-hidden="true">⌘</span><div><h2 id="connection-title">Conexión</h2><p>El destino de tus archivos.</p></div></div>
+        <div class="field"><label for="endpoint">URL del servidor TUS <span>*</span></label><input id="endpoint" name="endpoint" type="url" [(ngModel)]="endpoint" [disabled]="uploading" placeholder="https://tus.servidor.com/files/" autocomplete="url" spellcheck="false" aria-describedby="endpoint-help" required><p id="endpoint-help">Usa la URL completa del endpoint de carga.</p></div>
+        <div class="field"><label for="token">Token de acceso <span class="optional">Opcional</span></label><div class="token-field"><input id="token" name="token" [type]="showToken ? 'text' : 'password'" [(ngModel)]="token" [disabled]="uploading" placeholder="Pega tu token" autocomplete="off" spellcheck="false" aria-describedby="token-help"><button type="button" (click)="showToken = !showToken" [attr.aria-pressed]="showToken" [attr.aria-label]="showToken ? 'Ocultar token' : 'Mostrar token'">{{ showToken ? 'Ocultar' : 'Mostrar' }}</button></div><p id="token-help">Se envía como Bearer. Déjalo vacío si tu servidor no lo necesita.</p></div>
+        <div class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z"/><path d="m8 12 3 3 5-6"/></svg><p>Tu token permanece en esta pestaña. No se guarda al cerrar o recargar.</p></div>
+      </section>
+      <section class="transfer panel" aria-labelledby="transfer-title"><div class="section-heading"><span class="section-icon" aria-hidden="true">＋</span><div><h2 id="transfer-title">Subir archivo</h2><p>Elige qué quieres enviar.</p></div><span class="protocol">TUS</span></div><ngx-tus-uploader [endpoint]="endpoint" [token]="token" (uploadingChange)="uploading = $event"></ngx-tus-uploader></section>
+    </div>
+    <footer><span>Transferencia directa a tu servidor</span><span>Powered by tus-js-client</span></footer>
+  </main>
+</div>

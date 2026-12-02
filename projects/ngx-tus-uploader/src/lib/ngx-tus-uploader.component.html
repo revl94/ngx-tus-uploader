@@ -1,29 +1,18 @@
 <div class="upload-container">
-  <input
-    type="file"
-    (change)="onFileSelected($event)"
-    [attr.aria-label]="'Choose file to upload'"
-  />
-  <button
-    (click)="startUpload()"
-    [disabled]="!selectedFile || isUploading"
-    class="upload-button"
-  >
-    {{ isUploading ? 'Uploading...' : 'Upload' }}
-  </button>
-  <button
-    *ngIf="isUploading"
-    (click)="cancelUpload()"
-    class="cancel-button"
-  >
-    Cancel
-  </button>
-  <div *ngIf="progress" class="progress-container">
-    <div class="progress-bar" [style.width.%]="progress.percentage">
-      {{ progress.percentage | number: '1.0-0' }}%
-    </div>
+  <div class="dropzone" [class.dragging]="isDragging" [class.locked]="isUploading" (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+    <input #fileInput type="file" class="file-input" (change)="onFileSelected($event)" [disabled]="isUploading" aria-label="Seleccionar archivo para subir" />
+    <div class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17H6a4 4 0 0 1-1-7.87 7 7 0 0 1 13.8-1.08A4.5 4.5 0 0 1 19 17h-2"/><path d="M12 20V10m-4 4 4-4 4 4"/></svg></div>
+    <h3>{{ isDragging ? 'Suelta tu archivo aquí' : 'Arrastra tu archivo aquí' }}</h3>
+    <p>o <span class="choose-label">explora tus archivos</span></p><span class="drop-hint">Cualquier formato · Un archivo a la vez</span>
   </div>
-  <div *ngIf="message" [class]="messageType" role="alert">
-    {{ message }}
-  </div>
+  @if (selectedFile) {
+    <div class="file-card"><span class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14 3H5v18h14V8l-5-5Z"/><path d="M14 3v6h5M8 13h8M8 17h5"/></svg></span><div class="file-details"><strong [title]="selectedFile.name">{{ selectedFile.name }}</strong><span>{{ formatBytes(selectedFile.size) }} · {{ completed ? 'Completado' : isUploading ? 'Subiendo' : 'Listo para subir' }}</span></div><button type="button" class="remove-button" (click)="removeFile()" [disabled]="isUploading" aria-label="Quitar archivo">×</button></div>
+  }
+  @if (progress) {
+    <div class="progress-container"><div class="progress-caption"><span>{{ completed ? 'Transferencia completada' : 'Progreso de la carga' }}</span><strong>{{ progress.percentage | number:'1.0-0' }}%</strong></div><div class="progress-track" role="progressbar" aria-label="Progreso de carga" [attr.aria-valuenow]="progress.percentage" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" [style.width.%]="progress.percentage"></div></div><span class="progress-detail">{{ formatBytes(progress.bytesUploaded) }} de {{ formatBytes(progress.bytesTotal) }}</span></div>
+  }
+  @if (message) { <div class="notice" [class]="'notice ' + messageType" role="alert">{{ message }}</div> }
+  @if (!endpointValid) { <p class="connection-hint" role="status">{{ endpoint.trim() ? 'Introduce una URL HTTP o HTTPS válida, sin credenciales ni fragmentos.' : 'Configura la URL del servidor para comenzar.' }}</p> }
+  <div class="actions">@if (isUploading) { <button type="button" (click)="cancelUpload()" class="cancel-button">Cancelar carga</button> }<button type="button" (click)="startUpload()" [disabled]="!canUpload" class="upload-button">{{ isUploading ? 'Subiendo archivo…' : completed ? 'Carga completada' : messageType === 'error' ? 'Reintentar carga' : 'Subir archivo' }}</button></div>
+  <p class="upload-note">{{ completed ? 'Selecciona otro archivo para iniciar una nueva carga.' : 'Tu archivo se enviará directamente al endpoint configurado.' }}</p>
 </div>
